@@ -1,5 +1,5 @@
-import type { DropdownAction } from "@mat3ra/cove/dist/mui/components/dropdown";
 import type { Template } from "@mat3ra/ade";
+import type { DropdownAction } from "@mat3ra/cove/dist/mui/components/dropdown";
 import type { SubworkflowSchema } from "@mat3ra/esse/dist/js/types";
 import { Utils } from "@mat3ra/utils";
 import { type MaterialsSet, type OrderedMaterial, Subworkflow, Workflow } from "@mat3ra/wode";
@@ -7,17 +7,15 @@ import { UnitType } from "@mat3ra/wode/dist/js/enums";
 import type { AnyWorkflowUnit } from "@mat3ra/wode/dist/js/units/factory";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { Workflow as WoveWorkflowDesigner } from "./components/workflows/Workflow";
 import type {
     WorkflowDesignerAccount,
     WorkflowDesignerCluster,
-    WorkflowDesignerCreateMetaPropertyConfig,
     WorkflowDesignerDialogState,
     WorkflowDesignerHistory,
     WorkflowDesignerMetaProperty,
-    WorkflowDesignerMetaPropertySchema,
     WorkflowDesignerProfile,
     WorkflowDesignerUser,
 } from "./types/context";
@@ -50,6 +48,11 @@ type WorkflowDesignerContainerBaseProps = {
     /** Save in flight; owned by the page / shell that wraps persistence. */
     isLoading: boolean;
     saveWorkflow: SaveWorkflowFromDesigner;
+    /**
+     * Called with the workflow after each change, and on mount. It may repeat an unchanged workflow
+     * (a re-render), and the workflow is mutated in place: compare by value, do not keep the instance.
+     */
+    onWorkflowUpdated?: (workflow: Workflow) => void;
     /** From shell/bank: precomputed with persisted core workflow + profile. */
     isDescriptionEditable: boolean;
     // Component props (webapp-specific, passed as React props)
@@ -105,6 +108,7 @@ export default function WorkflowDesignerContainer(containerProps: WorkflowDesign
         templates,
         isLoading,
         saveWorkflow,
+        onWorkflowUpdated,
         isDescriptionEditable,
         EntityHeaderComponent,
         EntityNameComponent,
@@ -179,6 +183,17 @@ export default function WorkflowDesignerContainer(containerProps: WorkflowDesign
     useLayoutEffect(() => {
         renderWorkflow();
     }, [renderWorkflow, state.material, state.materials, state.materialsSet, metaProperties]);
+
+    // A ref, so a host passing a new function each render does not report an unchanged workflow.
+    const onWorkflowUpdatedRef = useRef(onWorkflowUpdated);
+    useEffect(() => {
+        onWorkflowUpdatedRef.current = onWorkflowUpdated;
+    }, [onWorkflowUpdated]);
+
+    // `renderGeneration` is bumped by the edits that change the workflow in place.
+    useEffect(() => {
+        onWorkflowUpdatedRef.current?.(state.workflow);
+    }, [state.workflow, renderGeneration]);
 
     const onUpdate = useCallback((nextWorkflow: Workflow) => {
         workflowRef.current = nextWorkflow;
