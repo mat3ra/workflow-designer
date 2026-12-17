@@ -1,12 +1,11 @@
 import type { Template } from "@mat3ra/ade";
+import TabPanel from "@mat3ra/cove/dist/mui/components/tabs/TabPanel";
 import TabsMenu from "@mat3ra/cove/dist/mui/components/tabs/TabsMenu";
 import type { SubworkflowSchema } from "@mat3ra/esse/dist/js/types";
 import { getDefaultComputeConfig } from "@mat3ra/ide";
 import { type OrderedMaterial, type Workflow as WodeWorkflow } from "@mat3ra/wode";
 import { UnitType } from "@mat3ra/wode/dist/js/enums";
 import type { AnyWorkflowUnit } from "@mat3ra/wode/dist/js/units/factory";
-import TabContext from "@mui/lab/TabContext";
-import TabPanel from "@mui/lab/TabPanel";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 
 import type {
@@ -292,67 +291,63 @@ function MapWorkflowDesigner(props: MapProps) {
         [],
     );
 
-    const tabContextValue = String(activeTabIndex);
-
     return (
         <div>
             <TabsMenu tabs={tabs} activeTabIndex={activeTabIndex} />
-            <TabContext value={tabContextValue}>
-                <TabPanel value="0" sx={{ p: 0, pt: 2 }} id="map-workflow">
-                    <Workflow
-                        isMap
-                        isHeaderCompact
-                        workflow={entity}
-                        publicAccount={publicAccount}
-                        profile={profile}
-                        showHeader
-                        showMetadata={false}
-                        editable={editable}
-                        adjustable={adjustable}
-                        materials={materials}
-                        onMaterialSwitch={onMaterialSwitch}
-                        onUpdate={onWorkflowUpdateLocal}
-                        isLoading={isLoading}
-                        dialogs={dialogs}
-                        accountUsers={accountUsers}
-                        accountUsersIsLoading={accountUsersIsLoading}
-                        iconCls={`text-${unit.statusCls ?? ""}`}
-                        onUnitAdd={onUnitAdd}
-                        onUnitRemove={onUnitRemove}
-                        onUnitUpdate={onUnitUpdate}
-                        onSubworkflowUnitUpdate={onSubworkflowUnitUpdate}
-                        onNameUpdate={onNameUpdate}
-                        showHeaderPager={!editable}
-                        onHeaderPagerUpdate={onHeaderPagerUpdate}
-                        onOutputUpdateRequest={onOutputUpdateRequest}
-                        templates={templates}
-                        onRender={workflowRenderNoop}
-                        isDescriptionEditable={isDescriptionEditable}
-                        metaProperties={metaProperties}
-                        jobProperties={jobProperties}
-                        unitEndpointsByFlowchartId={unitEndpointsByFlowchartId}
-                        unitOutput={unitOutput}
-                    />
-                </TabPanel>
-                <TabPanel value="1" sx={{ p: 0, pt: 2 }} id="map-data">
-                    <MapDataForm
-                        onUpdate={onMapDataUpdate}
-                        mapData={mapDataForForm}
-                        scopeOptions={scopeOptions}
-                    />
-                </TabPanel>
-                <TabPanel value="2" sx={{ p: 0, pt: 2 }} id="map-compute">
-                    <WorkflowCompute
-                        compute={workflowProp.compute as object | null | undefined}
-                        onUpdate={onComputeUpdate}
-                        onToggle={onComputeToggle}
-                        accountUsers={accountUsers}
-                        accountUsersIsLoading={accountUsersIsLoading}
-                        currentUser={currentUser}
-                        clusters={clusters}
-                    />
-                </TabPanel>
-            </TabContext>
+            <TabPanel value={0} activeValue={activeTabIndex} sx={{ p: 0, pt: 2 }} id="map-workflow">
+                <Workflow
+                    isMap
+                    isHeaderCompact
+                    workflow={entity}
+                    publicAccount={publicAccount}
+                    profile={profile}
+                    showHeader
+                    showMetadata={false}
+                    editable={editable}
+                    adjustable={adjustable}
+                    materials={materials}
+                    onMaterialSwitch={onMaterialSwitch}
+                    onUpdate={onWorkflowUpdateLocal}
+                    isLoading={isLoading}
+                    dialogs={dialogs}
+                    accountUsers={accountUsers}
+                    accountUsersIsLoading={accountUsersIsLoading}
+                    iconCls={`text-${unit.statusCls ?? ""}`}
+                    onUnitAdd={onUnitAdd}
+                    onUnitRemove={onUnitRemove}
+                    onUnitUpdate={onUnitUpdate}
+                    onSubworkflowUnitUpdate={onSubworkflowUnitUpdate}
+                    onNameUpdate={onNameUpdate}
+                    showHeaderPager={!editable}
+                    onHeaderPagerUpdate={onHeaderPagerUpdate}
+                    onOutputUpdateRequest={onOutputUpdateRequest}
+                    templates={templates}
+                    onRender={workflowRenderNoop}
+                    isDescriptionEditable={isDescriptionEditable}
+                    metaProperties={metaProperties}
+                    jobProperties={jobProperties}
+                    unitEndpointsByFlowchartId={unitEndpointsByFlowchartId}
+                    unitOutput={unitOutput}
+                />
+            </TabPanel>
+            <TabPanel value={1} activeValue={activeTabIndex} sx={{ p: 0, pt: 2 }} id="map-data">
+                <MapDataForm
+                    onUpdate={onMapDataUpdate}
+                    mapData={mapDataForForm}
+                    scopeOptions={scopeOptions}
+                />
+            </TabPanel>
+            <TabPanel value={2} activeValue={activeTabIndex} sx={{ p: 0, pt: 2 }} id="map-compute">
+                <WorkflowCompute
+                    compute={workflowProp.compute as object | null | undefined}
+                    onUpdate={onComputeUpdate}
+                    onToggle={onComputeToggle}
+                    accountUsers={accountUsers}
+                    accountUsersIsLoading={accountUsersIsLoading}
+                    currentUser={currentUser}
+                    clusters={clusters}
+                />
+            </TabPanel>
         </div>
     );
 }

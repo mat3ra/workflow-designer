@@ -56,7 +56,12 @@ const demoTheme = createTheme({
 // ---------------------------------------------------------------------------
 function EntityHeaderStub({ name }: any) {
     return (
-        <Typography variant="h6" fontWeight={600}>
+        <Typography
+            variant="h6"
+            sx={{
+                fontWeight: 600,
+            }}
+        >
             {String(name ?? "")}
         </Typography>
     );
@@ -72,7 +77,12 @@ function HistoryStub() {
 }
 function SubworkflowFormTitleStub({ title }: { title: string }) {
     return (
-        <Typography variant="subtitle1" fontWeight={600}>
+        <Typography
+            variant="subtitle1"
+            sx={{
+                fontWeight: 600,
+            }}
+        >
             {title}
         </Typography>
     );
@@ -165,11 +175,18 @@ function App() {
                     bgcolor: "background.paper",
                 }}
             >
-                <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+                <Stack
+                    direction="row"
+                    spacing={2}
+                    sx={{
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                    }}
+                >
                     <Typography
                         variant="h5"
-                        fontWeight={700}
                         sx={{
+                            fontWeight: 700,
                             background: "linear-gradient(135deg, #7c4dff 0%, #00e5ff 100%)",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",

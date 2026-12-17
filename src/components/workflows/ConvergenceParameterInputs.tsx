@@ -30,7 +30,7 @@ export function ConvergenceParameterInputs({
     onParameterIncrementChange,
 }: ConvergenceParameterInputsProps) {
     const ParamInput = isVectorInput ? (
-        <Grid item xs={3}>
+        <Grid size={3}>
             <TextField
                 id="parameter-value-0"
                 label="Initial value X"
@@ -63,7 +63,7 @@ export function ConvergenceParameterInputs({
             />
         </Grid>
     ) : (
-        <Grid item xs={3}>
+        <Grid size={3}>
             <TextField
                 id="parameter-value"
                 label="Initial value"
@@ -80,7 +80,7 @@ export function ConvergenceParameterInputs({
     return (
         <>
             {ParamInput}
-            <Grid item xs={3}>
+            <Grid size={3}>
                 <TextField
                     id="minimum-increment"
                     label="Minimum increment"
