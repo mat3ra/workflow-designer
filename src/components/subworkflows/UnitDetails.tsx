@@ -1,6 +1,6 @@
-import Checkbox from "@mat3ra/cove/dist/mui/components/checkbox/Checkbox";
 import { Results } from "@mat3ra/ave";
 import type { NameResultSchema } from "@mat3ra/code/dist/js/utils/object";
+import Checkbox from "@mat3ra/cove/dist/mui/components/checkbox/Checkbox";
 import type { ExecutionUnitSchema } from "@mat3ra/esse/dist/js/types";
 import { ApplicationRegistry } from "@mat3ra/standata";
 import Box from "@mui/material/Box";
@@ -59,7 +59,12 @@ function UnitDetails({
     return (
         <>
             <Stack spacing={1}>
-                <Typography variant="subtitle2" color="text.primary">
+                <Typography
+                    variant="subtitle2"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     Properties
                 </Typography>
                 <UnitProperties
@@ -78,7 +83,12 @@ function UnitDetails({
             </Stack>
             {(executable.monitors ?? []).length > 0 && (
                 <Stack spacing={1}>
-                    <Typography variant="subtitle2" color="text.primary">
+                    <Typography
+                        variant="subtitle2"
+                        sx={{
+                            color: "text.primary",
+                        }}
+                    >
                         Monitors
                     </Typography>
                     <Results
@@ -93,7 +103,12 @@ function UnitDetails({
             )}
             {(executable.postProcessors ?? []).length > 0 && (
                 <Stack spacing={1}>
-                    <Typography variant="subtitle2" color="text.primary">
+                    <Typography
+                        variant="subtitle2"
+                        sx={{
+                            color: "text.primary",
+                        }}
+                    >
                         PostProcessors
                     </Typography>
                     <Box sx={{ pl: INDENT }}>

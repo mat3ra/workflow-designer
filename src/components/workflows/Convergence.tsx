@@ -112,7 +112,7 @@ export default function Convergence({
             maxWidth="md"
         >
             <Grid container spacing={2}>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <Select
                         id="select-parameters"
                         label="Parameter"
@@ -137,7 +137,7 @@ export default function Convergence({
                     onParameterInitialChange={setParameterInitial}
                     onParameterIncrementChange={setParameterIncrement}
                 />
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <Select
                         id="select-results"
                         label="Result"
@@ -153,7 +153,7 @@ export default function Convergence({
                         }
                     />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <TextField
                         id="intial-result"
                         label="Initial value"
@@ -166,7 +166,7 @@ export default function Convergence({
                         fullWidth
                     />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <TextField
                         id="condition"
                         label="Condition"
@@ -175,22 +175,25 @@ export default function Convergence({
                         margin="dense"
                         value={`abs((prev_result-${selectedResult})/${selectedResult})`}
                         fullWidth
-                        InputProps={{
-                            endAdornment: (
-                                <InputAdornment position="end">
-                                    <InfoPopoverWithDocumentation
-                                        popoverTitle="Convergence Condition"
-                                        searchText="Assignment"
-                                    >
-                                        This field specifies the convergence condition and will
-                                        appear in the convergence workflow as an assignment unit.
-                                    </InfoPopoverWithDocumentation>
-                                </InputAdornment>
-                            ),
+                        slotProps={{
+                            input: {
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <InfoPopoverWithDocumentation
+                                            popoverTitle="Convergence Condition"
+                                            searchText="Assignment"
+                                        >
+                                            This field specifies the convergence condition and will
+                                            appear in the convergence workflow as an assignment
+                                            unit.
+                                        </InfoPopoverWithDocumentation>
+                                    </InputAdornment>
+                                ),
+                            },
                         }}
                     />
                 </Grid>
-                <Grid item xs={2}>
+                <Grid size={2}>
                     <Select
                         id="select-operator"
                         label="Operator"
@@ -204,7 +207,7 @@ export default function Convergence({
                         onChange={(e) => setOperator(e.target.value as Operator)}
                     />
                 </Grid>
-                <Grid item xs={4}>
+                <Grid size={4}>
                     <TextField
                         id="tolerance"
                         label="Tolerance"
@@ -217,7 +220,7 @@ export default function Convergence({
                         fullWidth
                     />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <TextField
                         id="max-occurrences"
                         label="Iterations limit"
@@ -230,7 +233,7 @@ export default function Convergence({
                         fullWidth
                     />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Typography variant="body2">
                         <sup>*</sup>
                         <code>prev_result</code> - result on previous step
