@@ -31,7 +31,7 @@ export default function UnitTypeSelect({
             maxWidth="sm"
         >
             <Grid container spacing={0.5}>
-                <Grid item xs={11}>
+                <Grid size={11}>
                     <Select
                         id={`${id}-select-type`}
                         label="Unit type"
@@ -47,7 +47,7 @@ export default function UnitTypeSelect({
                         }}
                     />
                 </Grid>
-                <Grid item xs={1}>
+                <Grid size={1}>
                     <InfoPopoverWithDocumentation popoverTitle="Unit types" searchText="Unit types">
                         Users can choose between one of the following unit types:
                         <br />
@@ -65,7 +65,7 @@ export default function UnitTypeSelect({
                         </dl>
                     </InfoPopoverWithDocumentation>
                 </Grid>
-                <Grid item xs={11}>
+                <Grid size={11}>
                     <Select
                         id={`${id}-select-index`}
                         label="Unit index"
