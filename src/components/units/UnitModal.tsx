@@ -82,17 +82,22 @@ export default function UnitModal({
             <>
                 <DialogTitle component="div">
                     <Grid container>
-                        <Grid item container justifyContent="space-between">
-                            <Grid item>
+                        <Grid
+                            container
+                            sx={{
+                                justifyContent: "space-between",
+                            }}
+                        >
+                            <Grid>
                                 <Typography variant="h5">Unit settings</Typography>
                             </Grid>
-                            <Grid item>
+                            <Grid>
                                 <IconButton id={`${id}-close-button`} onClick={onClose}>
                                     <IconByName name="actions.close" fontSize="small" />
                                 </IconButton>
                             </Grid>
                         </Grid>
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <EntityNameComponent
                                 editable={editable}
                                 value={unit.name}

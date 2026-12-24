@@ -1,5 +1,5 @@
-import Accordion from "@mat3ra/cove/dist/mui/components/accordion/Accordion";
 import type { NameResultSchema } from "@mat3ra/code/dist/js/utils/object";
+import Accordion from "@mat3ra/cove/dist/mui/components/accordion/Accordion";
 import { UnitType } from "@mat3ra/wode/dist/js/enums";
 import type { AnySubworkflowUnit } from "@mat3ra/wode/dist/js/units/factory";
 import Grid from "@mui/material/Grid";
@@ -35,7 +35,7 @@ export function SubworkflowExecutionUnitDetailsRow({
     }
 
     return (
-        <Grid item xs={12}>
+        <Grid size={12}>
             <Accordion data-tid={unit.name} isExpanded header={`Unit ${index}: ${unit.name}`}>
                 <UnitDetails
                     unit={unit}
