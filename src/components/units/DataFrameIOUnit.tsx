@@ -2,12 +2,12 @@
 import { showErrorAlert } from "@mat3ra/cove/dist/other/alerts";
 import type { DataIOUnitSchema } from "@mat3ra/esse/dist/js/types";
 import type { Material } from "@mat3ra/made";
+import { Utils } from "@mat3ra/utils";
 import type IOUnit from "@mat3ra/wode/dist/js/units/IOUnit";
 import { DataFrameIOUnitResultCheckbox } from "@mat3ra/wove";
 import Alert from "@mui/material/Alert";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
-import math from "mathjs";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import _ from "underscore";
 
@@ -66,7 +66,7 @@ function getRows(unit: DataFrameUnit, materials: Material[]): GridRow[] {
             featuresToShow.concat(targetsToShow),
         );
         return _.mapObject(dict, (value) => {
-            return _.isNumber(value) ? math.round(value as number, 3) : value;
+            return _.isNumber(value) ? Utils.math.round(value as number, 3) : value;
         }) as GridRow;
     });
 }
