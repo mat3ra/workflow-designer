@@ -3,6 +3,7 @@ import { Application } from "@mat3ra/ade";
 import { Application as ApplicationAve } from "@mat3ra/ave";
 import { type NameResultSchema, safeMakeObject } from "@mat3ra/code/dist/js/utils/object";
 import Accordion from "@mat3ra/cove/dist/mui/components/accordion/Accordion";
+import TabPanel from "@mat3ra/cove/dist/mui/components/tabs/TabPanel";
 import TabsMenu from "@mat3ra/cove/dist/mui/components/tabs/TabsMenu";
 import type {
     ApplicationSchema,
@@ -21,8 +22,6 @@ import {
 } from "@mat3ra/wode";
 import type { AnySubworkflowUnitSchema } from "@mat3ra/wode/dist/js/units/factory";
 import { Properties, UnitsFlowchartContainer } from "@mat3ra/wove";
-import TabContext from "@mui/lab/TabContext";
-import TabPanel from "@mui/lab/TabPanel";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import React, { useCallback, useMemo, useState } from "react";
@@ -333,127 +332,134 @@ export function Subworkflow({
     );
 
     return (
-        <Stack data-tid="subworkflow" height="100%" className={className}>
+        <Stack
+            data-tid="subworkflow"
+            className={className}
+            sx={{
+                height: "100%",
+            }}
+        >
             <TabsMenu
                 tabs={tabs}
                 activeTabIndex={activeTabIndex}
                 sx={{ fontSize: 12, height: "100%" }}
             />
-            <TabContext value={`${activeTabIndex}`}>
-                <TabPanel
-                    value="0"
-                    id={TAB_NAVIGATION_CONFIG.overview.href}
-                    sx={{ height: "100%" }}
+            <TabPanel
+                value={0}
+                activeValue={activeTabIndex}
+                id={TAB_NAVIGATION_CONFIG.overview.href}
+                sx={{ height: "100%" }}
+            >
+                <Stack
+                    spacing={3}
+                    sx={{
+                        height: "100%",
+                    }}
                 >
-                    <Stack spacing={3} height="100%">
-                        <AccordionComponent
-                            header="Details"
-                            id="subworkflow-accordion"
-                            sx={{ pt: 0 }}
-                        >
-                            <Stack spacing={2}>
-                                <Properties
-                                    subworkflow={subworkflow}
-                                    onUpdate={onUpdate}
-                                    editable={editable || adjustable}
-                                />
-                                <ApplicationAve
-                                    application={subworkflow.application}
-                                    onApplicationUpdate={onApplicationUpdate}
-                                    editable={editable}
-                                />
-                                {subworkflow.modelInstance.isUnknown ? null : (
-                                    <Model
-                                        id="model"
-                                        model={subworkflow.modelInstance}
-                                        models={filteredModels}
-                                        application={subworkflow.application}
-                                        onUpdate={onModelUpdate}
-                                        editable={editable}
-                                    />
-                                )}
-                                <SubworkflowMethodPanel
-                                    subworkflow={subworkflow}
-                                    editable={editable}
-                                    adjustable={adjustable}
-                                    isMethodDataLoading={isMethodDataLoading}
-                                    isStandalone={isStandalone}
-                                    materials={materials}
-                                    profile={profile}
-                                    onUpdate={onChildSubworkflowInstanceUpdate}
-                                    pseudoUploadReduxDialog={pseudoUploadReduxDialog}
-                                    metaProperties={metaProperties}
-                                    createMetaProperty={createMetaProperty}
-                                />
-                            </Stack>
-                        </AccordionComponent>
-                        <UnitsFlowchartContainer
-                            units={subworkflow.unitsInstances}
-                            onUnitAdd={onUnitAdd}
-                            isStandalone={isStandalone}
-                            editable={editable}
-                            adjustable={adjustable}
-                            onUnitClone={onUnitClone}
-                            onUnitRemove={onUnitRemove}
-                            onUnitUpdate={onUnitUpdate}
-                            materials={materials}
-                            materialsIndex={materialsIndex}
-                            onMaterialSwitch={onMaterialSwitch}
-                            subworkflow={subworkflow}
-                            onOutputUpdateRequest={onOutputUpdateRequest}
-                            publicAccount={publicAccount}
-                            unitIndex={unitIndex}
-                            onUnitSelect={onUnitSelect}
-                            unitTypeReduxDialog={unitTypeReduxDialog}
-                            jobProperties={jobProperties}
-                            unitEndpointsByFlowchartId={unitEndpointsByFlowchartId}
-                            unitOutput={unitOutput}
-                            UnitModalComponent={UnitModal}
-                        />
-                    </Stack>
-                </TabPanel>
-                <TabPanel
-                    value="1"
-                    id={TAB_NAVIGATION_CONFIG.importantSettings.href}
-                    data-tab-name={TAB_NAVIGATION_CONFIG.importantSettings.itemName}
-                >
-                    <ImportantSettings
-                        id={TAB_NAVIGATION_CONFIG.importantSettings.href}
-                        subworkflow={subworkflow}
-                        onContextChanged={onImportantSettingsContextChanged}
-                    />
-                </TabPanel>
-                <TabPanel value="2">
-                    <Grid container spacing={2}>
-                        {subworkflow.unitsInstances.map((unit, index) => (
-                            <SubworkflowExecutionUnitDetailsRow
-                                key={unit.flowchartId}
-                                unit={unit}
-                                index={index}
-                                editable={editable}
-                                onUnitResultsChanged={onUnitResultsChanged}
-                                onUnitIsDraftChanged={onUnitIsDraftChanged}
-                                onUnitMonitorChanged={onUnitMonitorChanged}
-                                onUnitPostProcessorChanged={onUnitPostProcessorChanged}
+                    <AccordionComponent header="Details" id="subworkflow-accordion" sx={{ pt: 0 }}>
+                        <Stack spacing={2}>
+                            <Properties
+                                subworkflow={subworkflow}
+                                onUpdate={onUpdate}
+                                editable={editable || adjustable}
                             />
-                        ))}
-                    </Grid>
-                </TabPanel>
-                <TabPanel value="3">
-                    <WorkflowCompute
-                        compute={subworkflow.compute}
-                        onUpdate={onComputeUpdate}
-                        onToggle={onComputeToggle}
-                        showAdvancedOptions={
-                            new Application(subworkflow.application).hasAdvancedComputeOptions
-                        }
-                        accountUsers={accountUsers}
-                        accountUsersIsLoading={accountUsersIsLoading}
-                        currentUser={currentUser ?? profile.user.entity}
-                        clusters={clusters}
+                            <ApplicationAve
+                                application={subworkflow.application}
+                                onApplicationUpdate={onApplicationUpdate}
+                                editable={editable}
+                            />
+                            {subworkflow.modelInstance.isUnknown ? null : (
+                                <Model
+                                    id="model"
+                                    model={subworkflow.modelInstance}
+                                    models={filteredModels}
+                                    application={subworkflow.application}
+                                    onUpdate={onModelUpdate}
+                                    editable={editable}
+                                />
+                            )}
+                            <SubworkflowMethodPanel
+                                subworkflow={subworkflow}
+                                editable={editable}
+                                adjustable={adjustable}
+                                isMethodDataLoading={isMethodDataLoading}
+                                isStandalone={isStandalone}
+                                materials={materials}
+                                profile={profile}
+                                onUpdate={onChildSubworkflowInstanceUpdate}
+                                pseudoUploadReduxDialog={pseudoUploadReduxDialog}
+                                metaProperties={metaProperties}
+                                createMetaProperty={createMetaProperty}
+                            />
+                        </Stack>
+                    </AccordionComponent>
+                    <UnitsFlowchartContainer
+                        units={subworkflow.unitsInstances}
+                        onUnitAdd={onUnitAdd}
+                        isStandalone={isStandalone}
+                        editable={editable}
+                        adjustable={adjustable}
+                        onUnitClone={onUnitClone}
+                        onUnitRemove={onUnitRemove}
+                        onUnitUpdate={onUnitUpdate}
+                        materials={materials}
+                        materialsIndex={materialsIndex}
+                        onMaterialSwitch={onMaterialSwitch}
+                        subworkflow={subworkflow}
+                        onOutputUpdateRequest={onOutputUpdateRequest}
+                        publicAccount={publicAccount}
+                        unitIndex={unitIndex}
+                        onUnitSelect={onUnitSelect}
+                        unitTypeReduxDialog={unitTypeReduxDialog}
+                        jobProperties={jobProperties}
+                        unitEndpointsByFlowchartId={unitEndpointsByFlowchartId}
+                        unitOutput={unitOutput}
+                        UnitModalComponent={UnitModal}
                     />
-                </TabPanel>
-            </TabContext>
+                </Stack>
+            </TabPanel>
+            <TabPanel
+                value={1}
+                activeValue={activeTabIndex}
+                id={TAB_NAVIGATION_CONFIG.importantSettings.href}
+                data-tab-name={TAB_NAVIGATION_CONFIG.importantSettings.itemName}
+            >
+                <ImportantSettings
+                    id={TAB_NAVIGATION_CONFIG.importantSettings.href}
+                    subworkflow={subworkflow}
+                    onContextChanged={onImportantSettingsContextChanged}
+                />
+            </TabPanel>
+            <TabPanel value={2} activeValue={activeTabIndex}>
+                <Grid container spacing={2}>
+                    {subworkflow.unitsInstances.map((unit, index) => (
+                        <SubworkflowExecutionUnitDetailsRow
+                            key={unit.flowchartId}
+                            unit={unit}
+                            index={index}
+                            editable={editable}
+                            onUnitResultsChanged={onUnitResultsChanged}
+                            onUnitIsDraftChanged={onUnitIsDraftChanged}
+                            onUnitMonitorChanged={onUnitMonitorChanged}
+                            onUnitPostProcessorChanged={onUnitPostProcessorChanged}
+                        />
+                    ))}
+                </Grid>
+            </TabPanel>
+            <TabPanel value={3} activeValue={activeTabIndex}>
+                <WorkflowCompute
+                    compute={subworkflow.compute}
+                    onUpdate={onComputeUpdate}
+                    onToggle={onComputeToggle}
+                    showAdvancedOptions={
+                        new Application(subworkflow.application).hasAdvancedComputeOptions
+                    }
+                    accountUsers={accountUsers}
+                    accountUsersIsLoading={accountUsersIsLoading}
+                    currentUser={currentUser ?? profile.user.entity}
+                    clusters={clusters}
+                />
+            </TabPanel>
         </Stack>
     );
 }

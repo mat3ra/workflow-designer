@@ -87,7 +87,12 @@ export function WorkflowValidationAlert({ workflow }: Props) {
                             <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                 {issue.label}
                             </Typography>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography
+                                variant="body2"
+                                sx={{
+                                    color: "text.secondary",
+                                }}
+                            >
                                 {issue.summary}
                             </Typography>
                         </Box>

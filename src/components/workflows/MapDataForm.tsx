@@ -116,7 +116,11 @@ export default function MapDataForm({
     return (
         <Box className={setClass(className)} sx={{ py: 2, px: 4 }}>
             <Grid container spacing={2}>
-                <Grid item md={6}>
+                <Grid
+                    size={{
+                        md: 6,
+                    }}
+                >
                     <FormControl fullWidth size="small" disabled={Boolean(disabledScopeName)}>
                         <InputLabel id="map-scope-label">Scope</InputLabel>
                         <MuiSelect
@@ -141,7 +145,11 @@ export default function MapDataForm({
                         </MuiSelect>
                     </FormControl>
                 </Grid>
-                <Grid item md={6}>
+                <Grid
+                    size={{
+                        md: 6,
+                    }}
+                >
                     <Checkbox
                         id="map-data-use-scope-name"
                         checked={!disabledScopeName}
@@ -151,7 +159,11 @@ export default function MapDataForm({
                         {...({} as any)}
                     />
                 </Grid>
-                <Grid item md={12}>
+                <Grid
+                    size={{
+                        md: 12,
+                    }}
+                >
                     <RJSForm
                         schema={MAP_INPUT_SCHEMA}
                         uiSchema={MAP_INPUT_UI_SCHEMA}

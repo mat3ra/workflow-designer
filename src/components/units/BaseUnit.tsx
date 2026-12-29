@@ -138,7 +138,7 @@ export function BaseUnit(props: BaseUnitProps) {
             <Grid container spacing={2}>
                 {keysToUse.map((key) => {
                     return (
-                        <Grid item xs={12}>
+                        <Grid size={12}>
                             <UnitPointerFieldComponent
                                 editable={editable}
                                 key={key}
@@ -180,16 +180,19 @@ export function BaseUnit(props: BaseUnitProps) {
 
     return (
         <Grid container spacing={2}>
-            <Grid item xs={12}>
-                {renderUnitPointers()}
-            </Grid>
-            <Grid item xs={12}>
-                <Typography variant="subtitle2" color="text.primary">
+            <Grid size={12}>{renderUnitPointers()}</Grid>
+            <Grid size={12}>
+                <Typography
+                    variant="subtitle2"
+                    sx={{
+                        color: "text.primary",
+                    }}
+                >
                     Details
                 </Typography>
             </Grid>
             {hasProperties && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <FixedRJSForm
                         id={`${unit.type}-unit-details`}
                         liveValidate
@@ -202,11 +205,7 @@ export function BaseUnit(props: BaseUnitProps) {
                     />
                 </Grid>
             )}
-            {hasInput && (
-                <Grid item xs={12}>
-                    {renderUnitInput()}
-                </Grid>
-            )}
+            {hasInput && <Grid size={12}>{renderUnitInput()}</Grid>}
         </Grid>
     );
 }

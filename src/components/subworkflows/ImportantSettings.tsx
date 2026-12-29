@@ -60,13 +60,19 @@ function ImportantSettingsForUnit({
 
     return (
         <Box
-            my={2}
             className="important-settings-for-unit ImportantSettingsForUnit"
             id={unit.flowchartId}
             data-tid={unit.name}
+            sx={{
+                my: 2,
+            }}
         >
             <SubworkflowFormTitleComponent title={`Unit ${unitIndex}: ${unit.name}`} />
-            <Box ml={3}>
+            <Box
+                sx={{
+                    ml: 3,
+                }}
+            >
                 {getUnitImportantSettingsProviders(unit).map((provider, index) => {
                     const title = getProviderTitle(provider);
                     const data = provider.getData();
@@ -75,9 +81,11 @@ function ImportantSettingsForUnit({
                         <Box
                             className="ImportantSettingsForUnit-Box"
                             key={index}
-                            my={2}
                             data-form-revision={formRevision}
                             data-tid={title}
+                            sx={{
+                                my: 2,
+                            }}
                         >
                             <Typography variant="h6">{title}</Typography>
                             <ExtraImportantSettingsByContextProvider
@@ -169,12 +177,19 @@ function ImportantSettingsForSubworkflow({
     return (
         <Box
             className="ImportantSettingsForSubworkflow"
-            my={2}
             id={subworkflow.id}
             key={subworkflow.id}
+            sx={{
+                my: 2,
+            }}
         >
             <SubworkflowFormTitleComponent title="Settings global to this Subworkflow" />
-            <Box ml={3} mt={2}>
+            <Box
+                sx={{
+                    ml: 3,
+                    mt: 2,
+                }}
+            >
                 {groups.map((group) => {
                     const [{ provider: firstProvider }] = group;
                     const data = firstProvider.getData();

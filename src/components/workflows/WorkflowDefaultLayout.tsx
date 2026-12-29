@@ -16,7 +16,7 @@ import type { AnyWorkflowUnit } from "@mat3ra/wode/dist/js/units/factory";
 import { ErrorUnitContent, WorkflowUnitsFlowchart } from "@mat3ra/wove";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
-import Grid from "@mui/material/Grid";
+import Grid, { GridProps } from "@mui/material/Grid";
 import get from "lodash/get";
 import React from "react";
 
@@ -209,8 +209,8 @@ export function WorkflowDefaultLayout(props: WorkflowDefaultLayoutProps) {
         mapWorkflow = entity.workflowInstances.find((w) => w.id === unit.workflowId);
     }
 
-    const leftColumnGridProps = isMap ? { md: 12, lg: true } : { md: 12, lg: 4 };
-    const rightColumnGridProps = isMap ? { md: 12, lg: true } : { md: 12, lg: 8 };
+    const leftColumnSize: GridProps["size"] = isMap ? { md: 12, lg: "grow" } : { md: 12, lg: 4 };
+    const rightColumnSize: GridProps["size"] = isMap ? { md: 12, lg: "grow" } : { md: 12, lg: 8 };
 
     const { pseudoUploadReduxDialog, unitTypeReduxDialog } = dialogs;
 
@@ -243,8 +243,7 @@ export function WorkflowDefaultLayout(props: WorkflowDefaultLayoutProps) {
 
                 <Grid container sx={{ backgroundColor: "background.paper" }}>
                     <Grid
-                        {...leftColumnGridProps}
-                        item
+                        size={leftColumnSize}
                         sx={{
                             borderRight: "1px solid #cecece",
                             backgroundColor: "background.default",
@@ -265,9 +264,8 @@ export function WorkflowDefaultLayout(props: WorkflowDefaultLayoutProps) {
                     </Grid>
                     <Grid
                         className="workflow-subworkflow-container"
-                        item
+                        size={rightColumnSize}
                         sx={{ display: "flex", flexDirection: "column" }}
-                        {...rightColumnGridProps}
                     >
                         <WorkflowValidationAlert workflow={entity} />
                         {unit.type === UnitType.subworkflow && (
