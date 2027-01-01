@@ -22,7 +22,6 @@ jobs:
         uses: ./actions/js/validate
         with:
           node-version: 24.x
-          use-legacy-peer-deps: true
       - name: Run JS tests
         uses: ./actions/js/test
         with:
@@ -64,7 +63,7 @@ jobs:
       - name: Build
         shell: bash -l {0}
         run: |
-          npm install --legacy-peer-deps && npm run build:standalone
+          npm ci && npm run build:standalone
 
       - name: Deploy Build
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0

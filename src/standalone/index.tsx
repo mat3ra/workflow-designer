@@ -27,8 +27,8 @@ import Select from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
-import React, { useCallback, useMemo, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useCallback, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
 
 import WorkflowDesignerContainer from "../WorkflowDesignerContainer";
 
@@ -56,7 +56,12 @@ const demoTheme = createTheme({
 // ---------------------------------------------------------------------------
 function EntityHeaderStub({ name }: any) {
     return (
-        <Typography variant="h6" fontWeight={600}>
+        <Typography
+            variant="h6"
+            sx={{
+                fontWeight: 600,
+            }}
+        >
             {String(name ?? "")}
         </Typography>
     );
@@ -72,7 +77,12 @@ function HistoryStub() {
 }
 function SubworkflowFormTitleStub({ title }: { title: string }) {
     return (
-        <Typography variant="subtitle1" fontWeight={600}>
+        <Typography
+            variant="subtitle1"
+            sx={{
+                fontWeight: 600,
+            }}
+        >
             {title}
         </Typography>
     );
@@ -165,11 +175,18 @@ function App() {
                     bgcolor: "background.paper",
                 }}
             >
-                <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+                <Stack
+                    direction="row"
+                    spacing={2}
+                    sx={{
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                    }}
+                >
                     <Typography
                         variant="h5"
-                        fontWeight={700}
                         sx={{
+                            fontWeight: 700,
                             background: "linear-gradient(135deg, #7c4dff 0%, #00e5ff 100%)",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",
@@ -285,12 +302,11 @@ function App() {
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
 
-ReactDOM.render(
-    <React.StrictMode>
+createRoot(rootElement).render(
+    <StrictMode>
         <ThemeProvider theme={demoTheme}>
             <CssBaseline />
             <App />
         </ThemeProvider>
-    </React.StrictMode>,
-    rootElement,
+    </StrictMode>,
 );

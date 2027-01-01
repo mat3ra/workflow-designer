@@ -52,7 +52,9 @@ export default function UnitPointerField({
                 fullWidth
                 select
                 size="small"
-                InputLabelProps={{ shrink: true }}
+                slotProps={{
+                    inputLabel: { shrink: true },
+                }}
             >
                 {optionsList}
             </TextField>
@@ -65,7 +67,9 @@ export default function UnitPointerField({
                 value={selectedValue || "None"}
                 disabled
                 size="small"
-                InputLabelProps={{ shrink: true }}
+                slotProps={{
+                    inputLabel: { shrink: true },
+                }}
             />
         </Stack>
     );
