@@ -66,7 +66,7 @@ function getRows(unit: DataFrameUnit, materials: Material[]): GridRow[] {
             featuresToShow.concat(targetsToShow),
         );
         return _.mapObject(dict, (value) => {
-            return _.isNumber(value) ? Utils.math.round(value as number, 3) : value;
+            return _.isNumber(value) ? Utils.math.roundCustom(value as number, 3) : value;
         }) as GridRow;
     });
 }

@@ -72,7 +72,7 @@ export default defineConfig({
             "@mat3ra/wode",
             "@mat3ra/mode",
             "@mat3ra/code",
-            "@exabyte-io/periodic-table.js",
+            "@mat3ra/periodic-table",
             "@microlink/react-json-view",
             "use-sync-external-store/shim/with-selector",
         ],
